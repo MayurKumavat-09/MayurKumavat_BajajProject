@@ -1,0 +1,2 @@
+CREATE TABLE stock (id BIGINT PRIMARY KEY AUTO_INCREMENT, product_id BIGINT NOT NULL, warehouse_id BIGINT NOT NULL, quantity INT NOT NULL DEFAULT 0, reserved INT NOT NULL DEFAULT 0, UNIQUE KEY uq_stock_product_warehouse(product_id,warehouse_id), CHECK(quantity >= 0), CHECK(reserved >= 0));
+CREATE TABLE stock_movements (id BIGINT PRIMARY KEY AUTO_INCREMENT, product_id BIGINT NOT NULL, warehouse_id BIGINT NOT NULL, quantity INT NOT NULL, type VARCHAR(30) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_movement_product(product_id));

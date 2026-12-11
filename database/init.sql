@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS user_db CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS product_db CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS inventory_db CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS order_db CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+GRANT ALL PRIVILEGES ON user_db.* TO 'stockpilot'@'%';
+GRANT ALL PRIVILEGES ON product_db.* TO 'stockpilot'@'%';
+GRANT ALL PRIVILEGES ON inventory_db.* TO 'stockpilot'@'%';
+GRANT ALL PRIVILEGES ON order_db.* TO 'stockpilot'@'%';

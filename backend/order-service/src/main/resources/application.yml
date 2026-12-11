@@ -1,0 +1,10 @@
+server:
+  port: ${PORT:8084}
+spring:
+  application.name: order-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/order_db?createDatabaseIfNotExist=true}
+    username: ${DB_USER:stockpilot}
+    password: ${DB_PASSWORD:stockpilot}
+  jpa.hibernate.ddl-auto: update
+inventory.url: ${INVENTORY_URL:http://localhost:8083}

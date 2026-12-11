@@ -1,0 +1,43 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: localroot
+      MYSQL_USER: stockpilot
+      MYSQL_PASSWORD: stockpilot
+    ports: ["3306:3306"]
+    volumes: ["mysql-data:/var/lib/mysql", "./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-plocalroot"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  product-service:
+    build: {context: ., dockerfile: backend/Dockerfile.service, args: {MODULE: product-service}}
+    environment: {DB_URL: jdbc:mysql://mysql:3306/product_db, DB_USER: stockpilot, DB_PASSWORD: stockpilot}
+    depends_on: {mysql: {condition: service_healthy}}
+    ports: ["8082:8082"]
+  inventory-service:
+    build: {context: ., dockerfile: backend/Dockerfile.service, args: {MODULE: inventory-service}}
+    environment: {DB_URL: jdbc:mysql://mysql:3306/inventory_db, DB_USER: stockpilot, DB_PASSWORD: stockpilot}
+    depends_on: {mysql: {condition: service_healthy}}
+    ports: ["8083:8083"]
+  order-service:
+    build: {context: ., dockerfile: backend/Dockerfile.service, args: {MODULE: order-service}}
+    environment: {DB_URL: jdbc:mysql://mysql:3306/order_db, DB_USER: stockpilot, DB_PASSWORD: stockpilot, INVENTORY_URL: http://inventory-service:8083}
+    depends_on: [inventory-service, mysql]
+    ports: ["8084:8084"]
+  user-service:
+    build: {context: ., dockerfile: backend/Dockerfile.service, args: {MODULE: user-service}}
+    environment: {DB_URL: jdbc:mysql://mysql:3306/user_db, DB_USER: stockpilot, DB_PASSWORD: stockpilot}
+    depends_on: {mysql: {condition: service_healthy}}
+    ports: ["8081:8081"]
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./frontend/stockpilot-angular:/app", "/app/node_modules"]
+    command: sh -c "npm install && npm start"
+    ports: ["4200:4200"]
+    depends_on: [product-service]
+volumes:
+  mysql-data:

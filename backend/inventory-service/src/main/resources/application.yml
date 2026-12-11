@@ -1,0 +1,9 @@
+server:
+  port: ${PORT:8083}
+spring:
+  application.name: inventory-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/inventory_db?createDatabaseIfNotExist=true}
+    username: ${DB_USER:stockpilot}
+    password: ${DB_PASSWORD:stockpilot}
+  jpa.hibernate.ddl-auto: update
